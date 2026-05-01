@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home:Case Record Form</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 10px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 4px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    textarea {
+      resize: vertical;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      font-size: 16px;
+      border: none;
+      background-color: #4caf50;;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #3a863e;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #000000;
+      color: white;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ระบบบันทึกข้อมูลอาสาสมัคร</h1>
+  <p>การศึกษาที่ 2 : ศึกษาทางคลินิกถึงประสิทธิภาพของอาหารทางการแพทย์สูตรเบาหวานในการลดระดับน้ำตาลในเลือดในผู้มีภาวะเสี่ยงเบาหวานหรือเบาหวานระยะต้น เมื่อรับประทานต่อเนื่องเป็นระยะเวลา 90 วัน</p>
+
+  <form id="patientForm">
+    <label for="patientId">เลขประจำตัว 3 หลัก เช่น A001 *</label>
+    <input type="text" id="patientId" maxlength="4" pattern="[A-Za-z]\d{3}" placeholder="ตัวอย่าง: A001" required />
+
+    <label for="visitNumber">การศึกษาครั้งที่ *</label>
+    <input type="number" id="visitNumber" min="1" placeholder="ใส่ตัวเลข" required />
+
+    <label for="gender">เพศ *</label>
+    <select id="gender" required>
+      <option value="" disabled selected>-- กรุณาเลือก --</option>
+      <option value="ชาย">ชาย</option>
+      <option value="หญิง">หญิง</option>
+      <option value="อื่นๆ">อื่นๆ</option>
+    </select>
+
+    <label for="height">ส่วนสูง (cm) *</label>
+    <input type="number" id="height" min="30" max="300" step="0.1" placeholder="เช่น 170" required />
+
+    <label for="weight">น้ำหนัก (kg) *</label>
+    <input type="number" id="weight" min="1" max="500" step="0.1" placeholder="เช่น 60" required />
+
+    <label for="symptom">อาการ</label>
+    <textarea id="symptom" rows="3" placeholder="ระบุอาการ..."></textarea>
+
+    <label for="date">วันที่เข้ารับการตรวจ *</label>
+    <input type="date" id="date" required />
+
+    <button type="submit">บันทึกข้อมูล</button>
+    <p id="errorMsg" class="error"></p>
+  </form>
+
+  <h2>รายการคนไข้ที่บันทึก</h2>
+  <table id="patientTable">
+    <thead>
+      <tr>
+        <th>เลขประจำตัว</th>
+        <th>การศึกษาครั้งที่</th>
+        <th>เพศ</th>
+        <th>ส่วนสูง (cm)</th>
+        <th>น้ำหนัก (kg)</th>
+        <th>BMI</th>
+        <th>อาการ</th>
+        <th>วันที่ตรวจ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- ข้อมูลคนไข้จะแสดงที่นี่ -->
+    </tbody>
+  </table>
+
+  <script>
+    // ฟังก์ชันโหลดข้อมูลคนไข้จาก localStorage และแสดงในตาราง
+    function loadPatients() {
+      const patients = JSON.parse(localStorage.getItem('patients')) || [];
+      const tbody = document.querySelector('#patientTable tbody');
+      tbody.innerHTML = '';
+
+      if (patients.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8">ยังไม่มีข้อมูลคนไข้</td></tr>';
+        return;
+      }
+
+      patients.forEach(patient => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${patient.patientId}</td>
+          <td>${patient.visitNumber}</td>
+          <td>${patient.gender}</td>
+          <td>${patient.height.toFixed(1)}</td>
+          <td>${patient.weight.toFixed(1)}</td>
+          <td>${patient.bmi.toFixed(2)}</td>
+          <td>${patient.symptom || '-'}</td>
+          <td>${patient.date}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ฟังก์ชัน validate ฟอร์ม
+    function validateForm(data) {
+      const errorMsg = document.getElementById('errorMsg');
+      errorMsg.textContent = '';
+
+      // ตรวจรูปแบบ patientId: ตัวอักษร 1 ตัว ตามด้วยเลข 3 หลัก
+      if (!/^[A-Za-z]\d{3}$/.test(data.patientId)) {
+        errorMsg.textContent = 'เลขประจำตัวต้องเป็นรูปแบบตัวอักษร 1 ตัว ตามด้วยเลข 3 หลัก เช่น A001';
+        return false;
+      }
+
+      if (!(data.visitNumber >= 1)) {
+        errorMsg.textContent = 'กรุณากรอกการศึกษาครั้งที่อย่างน้อย 1';
+        return false;
+      }
+
+      if (!data.gender) {
+        errorMsg.textContent = 'กรุณาเลือกเพศ';
+        return false;
+      }
+
+      if (!(data.height >= 30 && data.height <= 300)) {
+        errorMsg.textContent = 'กรุณากรอกส่วนสูงในช่วง 30 - 300 เซนติเมตร';
+        return false;
+      }
+
+      if (!(data.weight >= 1 && data.weight <= 500)) {
+        errorMsg.textContent = 'กรุณากรอกน้ำหนักในช่วง 1 - 500 กิโลกรัม';
+        return false;
+      }
+
+      if (!data.date) {
+        errorMsg.textContent = 'กรุณาเลือกวันที่เข้ารับการตรวจ';
+        return false;
+      }
+      // เช็ควันที่ ไม่ให้เกินวันที่ปัจจุบัน
+      const today = new Date().toISOString().split('T')[0];
+      if (data.date > today) {
+        errorMsg.textContent = 'วันที่เข้ารับการตรวจต้องไม่เกินวันนี้';
+        return false;
+      }
+
+      return true;
+    }
+
+    document.getElementById('patientForm').addEventListener('submit', e => {
+      e.preventDefault();
+
+      // ดึงข้อมูลจากฟอร์ม
+      const patientData = {
+        patientId: document.getElementById('patientId').value.trim(),
+        visitNumber: parseInt(document.getElementById('visitNumber').value),
+        gender: document.getElementById('gender').value,
+        height: parseFloat(document.getElementById('height').value),
+        weight: parseFloat(document.getElementById('weight').value),
+        symptom: document.getElementById('symptom').value.trim(),
+        date: document.getElementById('date').value,
+      };
+
+      if (!validateForm(patientData)) return;
+
+      // คำนวณ BMI = weight(kg) / (height(m))^2
+      const heightInMeters = patientData.height / 100;
+      patientData.bmi = patientData.weight / (heightInMeters * heightInMeters);
+
+      // ดึงข้อมูลเก่าจาก localStorage แล้วเพิ่มข้อมูลใหม่
+      const patients = JSON.parse(localStorage.getItem('patients')) || [];
+      patients.push(patientData);
+      localStorage.setItem('patients', JSON.stringify(patients));
+
+      // รีเซ็ตฟอร์ม
+      e.target.reset();
+
+      // โหลดข้อมูลอัพเดตในตาราง
+      loadPatients();
+    });
+
+    // โหลดข้อมูลคนไข้ตอนหน้าเว็บโหลดเสร็จ
+    window.addEventListener('DOMContentLoaded', loadPatients);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clinical Data Form project 01 </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f2f2f2;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2, h3 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .form-group.bmi {
+      background-color: #e8eaf4;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4659c2;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background-color: #3250aa;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Clinical Data form</h2>
+  <form id="healthForm">
+    <div class="form-group">
+      <label for="number">Number (ID):</label>
+      <input type="text" id="number" name="number" placeholder="A001" required>
+    </div>
+
+    <div class="form-group">
+      <label for="weight">Weight (kg):</label>
+      <input type="number" id="weight" name="weight" step="0.1" required>
+    </div>
+
+    <div class="form-group">
+      <label for="height">Height (cm):</label>
+      <input type="number" id="height" name="height" step="0.1" required>
+    </div>
+
+    <div class="form-group bmi">
+      <label for="bmi">BMI (calculated):</label>
+      <input type="text" id="bmi" name="bmi" readonly>
+    </div>
+
+    <div class="form-group">
+      <label for="waist">Waist (cm):</label>
+      <input type="number" id="waist" name="waist" step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label for="hip">Hip (cm):</label>
+      <input type="number" id="hip" name="hip" step="0.1">
+    </div>
+        <h3>BIA Analysis</h3>
+    <div class="form-group">
+      <label for="bodyFat">Body Fat (%)</label>
+      <input type="number" id="bodyFat" name="bodyFat" step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label for="muscleMass">Muscle Mass (kg)</label>
+      <input type="number" id="muscleMass" name="muscleMass" step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label for="boneMass">Bone Mass (kg)</label>
+      <input type="number" id="boneMass" name="boneMass" step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label for="bodyWater">Body Water (%)</label>
+      <input type="number" id="bodyWater" name="bodyWater" step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label for="bmr">Basal Metabolic Rate (BMR) (kcal)</label>
+      <input type="number" id="bmr" name="bmr">
+    </div>
+
+    <div class="form-group">
+      <label for="visceralFat">Visceral Fat Level</label>
+      <input type="number" id="visceralFat" name="visceralFat" step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label for="metabolicAge">Metabolic Age</label>
+      <input type="number" id="metabolicAge" name="metabolicAge">
+    </div>
+
+    <div class="form-group">
+      <label for="protein">Protein (%)</label>
+      <input type="number" id="protein" name="protein" step="0.1">
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+  function calculateBMI() {
+    const weight = parseFloat(document.getElementById("weight").value);
+    const height = parseFloat(document.getElementById("height").value);
+
+    if (weight > 0 && height > 0) {
+      const heightInMeters = height / 100;
+      const bmi = weight / (heightInMeters ** 2);
+      document.getElementById("bmi").value = bmi.toFixed(2);
+    } else {
+      document.getElementById("bmi").value = '';
+    }
+  }
+
+  document.getElementById("weight").addEventListener("input", calculateBMI);
+  document.getElementById("height").addEventListener("input", calculateBMI);
+
+  document.getElementById("healthForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    alert("Form submitted successfully!");
+    // You can also add code here to send data to a server or save it locally.
+  });
+</script>
+
+</body>
+</html>

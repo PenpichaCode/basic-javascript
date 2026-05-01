@@ -1,0 +1,7 @@
+.darkMode{
+    border: 1px solid white;
+    background-color: rgb(125, 16, 16);
+    color: white;
+    padding: 30px;
+    margin: 10px;
+}

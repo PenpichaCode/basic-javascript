@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สุขภาพดี | เว็บไซต์สุขภาพเพื่อคุณ</title>
+  <!--<link rel="stylesheet" href="style.css">-->
+ <style>
+  /* ฟอนต์ Google (แนะนำให้เชื่อมต่อจริงในโปรดักชัน) */
+@import url('https://fonts.googleapis.com/css2?family=Prompt&display=swap');
+
+body {
+  font-family: 'Prompt', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f8f9;
+  color: #333;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.ID2{
+    color:black;
+}
+
+header {
+  background: #00b894;
+  color: white;
+  padding: 20px 0;
+}
+
+header .logo {
+  font-size: 1.8em;
+  margin: 0;
+}
+
+header nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  justify-content: flex-end;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+header nav a:hover {
+  color: black;
+}
+
+.hero {
+  background: url('https://source.unsplash.com/1600x600/?health,wellness') no-repeat center center/cover;
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.hero h2 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.hero .btn {
+  background: #00cec9;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-top: 20px;
+  display: inline-block;
+  transition: color 0.5s ease;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0.1, 0, 0);
+  background:black;
+}
+.articles {
+  padding: 50px 20px;
+  background: #fff;
+}
+
+.articles h3 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2em;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #ecf0f1;
+  padding: 20px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+.card h4 {
+  margin-top: 0;
+}
+
+footer {
+  background: #2d3436;
+  color: #ccc;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1 class="logo">สุขภาพดี</h1>
+      <nav>
+        <ul>
+          <li><a href="#">หน้าแรก</a></li>
+          <li><a href="#">บทความสุขภาพ</a></li>
+          <li><a href="#">คำแนะนำ</a></li>
+          <li><a href="#">เกี่ยวกับเรา</a></li>
+          <li><a href="#">ติดต่อ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2 class="ID2">ดูแลสุขภาพวันนี้ เพื่อชีวิตที่ดีกว่าในวันพรุ่งนี้</h2>
+      <p class="ID2">เว็บไซต์รวมข้อมูลสุขภาพ โภชนาการ และการดูแลตนเองอย่างครบถ้วน</p>
+      <a href="#" class="btn">ดูบทความสุขภาพ</a>
+    </div>
+  </section>
+
+  <section class="articles">
+    <div class="container">
+      <h3>บทความล่าสุด</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h4>5 วิธีดูแลหัวใจให้แข็งแรง</h4>
+          <p>หัวใจของคุณคือชีวิต มาเรียนรู้วิธีดูแลหัวใจด้วยวิธีง่าย ๆ</p>
+        </div>
+        <div class="card">
+          <h4>อาหารที่ช่วยเสริมภูมิคุ้มกัน</h4>
+          <p>กินอย่างไรให้ร่างกายแข็งแรง ไม่ป่วยง่าย</p>
+        </div>
+        <div class="card">
+          <h4>เทคนิคผ่อนคลายความเครียด</h4>
+          <p>สุขภาพจิตดี มีชัยไปกว่าครึ่ง ลองทำตามดูได้เลย</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 สุขภาพดี | จัดทำเพื่อเผยแพร่ความรู้ด้านสุขภาพ</p>
+    </div>
+  </footer>
+
+</body>
+</html>
